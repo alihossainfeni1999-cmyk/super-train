@@ -1,6 +1,6 @@
 # বুবুর চুড়ি — 2D village-drama cartoon (9:16)
 
-বড় বোনের ত্যাগের গল্প। ১:০১ মিনিট, 1080×1920, 30 fps। Bangla Clips-এর জন্য।
+বড় বোনের ত্যাগের গল্প। ০:৫৯ মিনিট, 1080×1920, 30 fps। Bangla Clips-এর জন্য।
 
 | ফাইল | কী |
 |---|---|
@@ -8,7 +8,7 @@
 | `character-sheet.png` | চরিত্র তালিকা (locked puppets) |
 | `cues.json`, `timings.json` | ১৫টা লাইনের script আর প্রতিটার শুরু/শেষ |
 | `voice.mp3` | ElevenLabs — নিজের clone করা ভয়েস **Ali Hossain** (`RGRmTlg4QWVAoKVserEh`), model `eleven_v4`, এক টেক (৩৭৬ credit) |
-| `el/raw.mp3`, `el/split.py` | ElevenLabs-এর আসল টেক; লাইনের শেষে কাইটা বিরতি দিয়া `voice.mp3` + `timings.json` বানায় |
+| `el/raw.mp3`, `el/split.py` | ElevenLabs-এর আসল টেক; লাইনের মাঝের নীরবতায় কাইটা বিরতি দিয়া `voice.mp3` + `timings.json` বানায় |
 | `QA-report.md`, `qa/` | QA রিপোর্ট আর ফাইনাল ভিডিওর still |
 
 ## কোড
