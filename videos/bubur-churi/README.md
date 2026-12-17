@@ -25,3 +25,9 @@
 node render.js frames frames 30 6   # ~১ মিনিট
 ./mux.sh
 ```
+
+## থাম্বনেইল
+
+- `thumbnail-16x9.png` (1280×720): YouTube-এর জন্য
+- `thumbnail-9x16.png` (1080×1920): Shorts / Facebook Reels কভারের জন্য
+- আবার বানাতে: `node render-thumb.js`
