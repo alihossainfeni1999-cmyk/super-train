@@ -13,7 +13,7 @@ sil('lead', 0.3)
 for i, (a, b) in enumerate(W):
     if i: g = GAP.get(i, 0.35); sil(i, g); t += g
     c0, c1 = cuts[i], cuts[i + 1]
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'el/raw.mp3', '-ss', f'{c0:.3f}', '-to', f'{c1:.3f}', '-ac', '1', '-ar', '44100',
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{c0:.3f}', '-to', f'{c1:.3f}', '-i', 'el/raw.mp3', '-ac', '1', '-ar', '44100',
                     '-af', f'afade=t=in:d=0.01,afade=t=out:st={c1 - c0 - 0.02:.3f}:d=0.02', f'el/c{i:02d}.wav'], check=True)
     lst.write(f"file 'c{i:02d}.wav'\n")
     T.append({'s': round(t + a - c0, 3), 'e': round(t + b - c0, 3)}); t += c1 - c0
