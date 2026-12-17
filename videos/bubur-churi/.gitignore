@@ -1,2 +1,4 @@
 frames/
 tts/
+el/*.wav
+el/list.txt
