@@ -2,10 +2,10 @@
  "title": "ছয় বছর পর মায়ের জন্য শাড়ি নিয়ে ফিরল ছেলে…",
  "channel": "Bangla Clips", "fps": 24, "width": 1920, "height": 1080, "duration": 300,
  "voices": {
-  "narrator": {"voice": "bn-IN-BashkarNeural",  "rate": "-10%", "pitch": "-14Hz", "stem": "narration"},
-  "rashed":   {"voice": "bn-BD-PradeepNeural",  "rate": "-2%",  "pitch": "+6Hz",  "stem": "dialogue"},
-  "mother":   {"voice": "bn-BD-NabanitaNeural", "rate": "-16%", "pitch": "-22Hz", "stem": "dialogue"},
-  "rahima":   {"voice": "bn-IN-TanishaaNeural", "rate": "-8%",  "pitch": "-14Hz", "stem": "dialogue"}
+  "narrator": {"provider": "elevenlabs", "elevenlabs": {"voice_id": "RGRmTlg4QWVAoKVserEh", "name": "Ali Hossain", "model": "eleven_v4"}, "voice": "bn-IN-BashkarNeural",  "rate": "-10%", "pitch": "-14Hz", "stem": "narration"},
+  "rashed":   {"provider": "elevenlabs", "elevenlabs": {"voice_id": "RGRmTlg4QWVAoKVserEh", "name": "Ali Hossain", "model": "eleven_v4"}, "voice": "bn-BD-PradeepNeural",  "rate": "-2%",  "pitch": "+6Hz",  "stem": "dialogue"},
+  "mother":   {"provider": "elevenlabs", "elevenlabs": {"voice_id": "4udwfiaoVe3bALBpYCxX", "name": "Farzana", "model": "eleven_v4"}, "voice": "bn-BD-NabanitaNeural", "rate": "-16%", "pitch": "-22Hz", "stem": "dialogue"},
+  "rahima":   {"provider": "elevenlabs", "elevenlabs": {"voice_id": "Dsv7xciwtYFhz0QmcuQl", "name": "Sharmin", "model": "eleven_v4"}, "voice": "bn-IN-TanishaaNeural", "rate": "-8%",  "pitch": "-14Hz", "stem": "dialogue"}
  },
  "scenes": [
   {"id": 1, "name": "Mystery Hook", "start": 0, "end": 30, "beat": "রাতে লাল শাড়ি নিয়ে ফেরা, খালি ঘর, একটা চিঠি", "retention": "নতুন প্রশ্ন: মা কোথায়? চিঠিতে কী? কী হারাল?",
@@ -17,7 +17,7 @@
   {"id": 2, "name": "Six Years Earlier", "start": 30, "end": 60, "beat": "মা রাশেদের ব্যাগ গোছাচ্ছেন", "retention": "মা কী চান আর ছেলে কী বোঝে, তার ফারাক",
    "lines": [
     {"id":"s02_m1","who":"mother","at":34.6,"text":"বাবা, বিদেশে গিয়ে নিজের শরীরের দিকে খেয়াল রাখিস।"},
-    {"id":"s02_r1","who":"rashed","at":40.2,"text":"মা, এবার অনেক টাকা কামিয়ে ফিরব। তোমার জন্য সুন্দর একটা বাড়ি বানাব।"},
+    {"id":"s02_r1","who":"rashed","at":40.1,"text":"মা, এবার অনেক টাকা কামিয়ে ফিরব। তোমার জন্য সুন্দর একটা বাড়ি বানাব।"},
     {"id":"s02_m2","who":"mother","at":48.0,"text":"আমার বাড়ি লাগবে না বাবা। তুই মাঝে মাঝে ফোন দিলেই হবে।"},
     {"id":"s02_r2","who":"rashed","at":55.4,"text":"দেব মা। রোজ ফোন দেব।"}]},
   {"id": 3, "name": "The Promise", "start": 60, "end": 85, "beat": "উঠানে বিদায়, লাল শাড়ির কথা দেওয়া", "retention": "যে কথা দিল, তা কি রাখবে?",
@@ -28,7 +28,7 @@
   {"id": 4, "name": "Life Abroad", "start": 85, "end": 115, "beat": "নির্মাণকাজ, ছোট ঘর, মায়ের ছবি, মায়ের ফোন", "retention": "রোজ ফোন দেওয়ার কথা ভাঙতে শুরু করল",
    "lines": [
     {"id":"s04_n1","who":"narrator","at":86.6,"text":"বিদেশে তার দিন শুরু হতো ভোরের আগে, আর শেষ হতো গভীর রাতে।"},
-    {"id":"s04_m1","who":"mother","at":102.0,"text":"বাবা, কেমন আছিস?"},
+    {"id":"s04_m1","who":"mother","at":101.85,"text":"বাবা, কেমন আছিস?"},
     {"id":"s04_r1","who":"rashed","at":104.4,"text":"ভালো আছি মা। এখন একটু কাজ করছি। পরে ফোন দিচ্ছি।"},
     {"id":"s04_n2","who":"narrator","at":110.6,"text":"সেই পরে, আর আসত না।"}]},
   {"id": 5, "name": "Mother's Waiting", "start": 115, "end": 140, "beat": "জানালার পাশে মা, রহিমা খালা আসেন", "retention": "মা এখনও শাড়ির নয়, ছেলের অপেক্ষায়",
@@ -44,7 +44,7 @@
   {"id": 7, "name": "The News", "start": 165, "end": 185, "beat": "রাশেদ ফিরতি কল দেয়", "retention": "হুকের প্রথম প্রশ্নের উত্তর",
    "lines": [
     {"id":"s07_r1","who":"rashed","at":168.4,"text":"হ্যালো, খালা? মা কেমন আছে?"},
-    {"id":"s07_k1","who":"rahima","at":172.8,"text":"বাবা… তোর মা আর নেই।"}]},
+    {"id":"s07_k1","who":"rahima","at":172.6,"text":"বাবা… তোর মা আর নেই।"}]},
   {"id": 8, "name": "Returning Home", "start": 185, "end": 215, "beat": "হুকের দৃশ্যটাই আবার, এবার সত্যিটা জেনে", "retention": "হুকের ডাকটার আসল মানে",
    "lines": [
     {"id":"s08_n1","who":"narrator","at":186.8,"text":"রাশেদ ফিরল। হাতে সেই লাল শাড়ি।"},
@@ -55,19 +55,19 @@
     {"id":"s09_k1","who":"rahima","at":219.0,"text":"তোর মা এটা তোর জন্য রেখে গিয়েছিল।"}]},
   {"id": 10, "name": "Big Revelation", "start": 230, "end": 270, "beat": "মায়ের কণ্ঠে চিঠি, টাকা জমানোর স্মৃতি", "retention": "হুকের দ্বিতীয় ও তৃতীয় প্রশ্নের উত্তর",
    "lines": [
-    {"id":"s10_m1","who":"mother","at":230.6,"text":"বাবা রাশেদ,"},
+    {"id":"s10_m1","who":"mother","at":230.5,"text":"বাবা রাশেদ,"},
     {"id":"s10_m2","who":"mother","at":232.6,"text":"তুই যখন এই চিঠিটা পড়বি, হয়তো আমি আর তোর পাশে থাকব না।"},
     {"id":"s10_m3","who":"mother","at":237.6,"text":"তোর পাঠানো টাকা দিয়ে আমি কোনো নতুন শাড়ি কিনিনি।"},
     {"id":"s10_m4","who":"mother","at":242.0,"text":"সব টাকা জমিয়ে রেখেছি। ভেবেছিলাম, তুই ফিরে এসে নিজের একটা ছোট দোকান দিবি।"},
-    {"id":"s10_m5","who":"mother","at":249.0,"text":"বাবা, আমার জন্য কিছু কিনতে হবে না।"},
-    {"id":"s10_m6","who":"mother","at":252.4,"text":"শুধু একবার সময় করে আমার পাশে বসে বলিস, মা আমি এসেছি।"},
-    {"id":"s10_m7","who":"mother","at":258.0,"text":"এই কথাটাই শোনার জন্য আমার মনটা সারাজীবন অপেক্ষা করবে।"},
+    {"id":"s10_m5","who":"mother","at":248.7,"text":"বাবা, আমার জন্য কিছু কিনতে হবে না।"},
+    {"id":"s10_m6","who":"mother","at":252.1,"text":"শুধু একবার সময় করে আমার পাশে বসে বলিস, মা আমি এসেছি।"},
+    {"id":"s10_m7","who":"mother","at":258.1,"text":"এই কথাটাই শোনার জন্য আমার মনটা সারাজীবন অপেক্ষা করবে।"},
     {"id":"s10_m8","who":"mother","at":264.0,"text":"ইতি, তোর মা।"}]},
   {"id": 11, "name": "Emotional Payoff", "start": 270, "end": 285, "beat": "শাড়ি বুকে জড়িয়ে কান্না", "retention": "রাশেদ বুঝল সে কী হারিয়েছে",
    "lines": [
     {"id":"s11_r1","who":"rashed","at":273.0,"text":"মা… টাকা তো অনেক জমিয়েছি। কিন্তু তোমার সঙ্গে কাটানোর সময়টা জমাতে পারলাম না!"}]},
   {"id": 12, "name": "Final Message", "start": 285, "end": 300, "beat": "মায়ের ছবি, লাল শাড়ি, শেষ কথা", "retention": "দর্শকের নিজের মা-বাবার কথা",
    "lines": [
-    {"id":"s12_n1","who":"narrator","at":285.6,"text":"মনে রাখবেন, টাকা হারালে আবার উপার্জন করা যায়। কিন্তু মা-বাবাকে হারালে সেই শূন্যতা আর কখনো পূরণ হয় না।"}]}
+    {"id":"s12_n1","who":"narrator","at":285.5,"text":"মনে রাখবেন, টাকা হারালে আবার উপার্জন করা যায়। কিন্তু মা-বাবাকে হারালে সেই শূন্যতা আর কখনো পূরণ হয় না।"}]}
  ]
 }

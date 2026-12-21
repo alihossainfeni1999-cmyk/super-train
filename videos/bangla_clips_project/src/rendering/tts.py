@@ -1,5 +1,5 @@
-"""Step 1: voice. Free Microsoft Edge neural voices (bn-BD / bn-IN) through edge-tts, no API key.
-Needs internet only for lines not already cached in audio/. Writes scripts/scene_timing.json from the REAL audio lengths."""
+"""Step 1: voice. A cast member with "provider": "elevenlabs" uses the ready-made mp3 in audio/ (nothing is generated or charged here);
+remove "provider" to go back to the free Microsoft Edge voice (edge-tts, no API key, internet needed for lines not cached). Writes scripts/scene_timing.json from the REAL audio lengths."""
 import asyncio, hashlib, json, os, pathlib, subprocess, sys
 import numpy as np
 
@@ -25,7 +25,15 @@ def trim(x, thr=0.006, pad=0.05):
 def line_path(story, l):
     return ROOT / "audio" / story["voices"][l["who"]]["stem"] / f"{l['id']}_{l['who']}.mp3"
 
+def check_ready(story, l):
+    """ElevenLabs lines are made outside this script: stop if the file is missing or the text changed since it was recorded."""
+    e, path = story["voices"][l["who"]]["elevenlabs"], line_path(story, l); tag = path.with_suffix(".key")
+    key = hashlib.sha1(json.dumps([l["text"], e["voice_id"], e["model"]], ensure_ascii=False).encode()).hexdigest()
+    if not path.exists() or not tag.exists() or tag.read_text() != key:
+        raise SystemExit(f"{l['id']}: no ElevenLabs recording of this text. Make it with voice {e['name']} ({e['model']}), save it as {path},\nand write {key} into {tag.name}. Or remove \"provider\" for {l['who']} in storyboard.json to use the free voice.")
+
 async def synth(story, l, sem):
+    if story["voices"][l["who"]].get("provider") == "elevenlabs": return check_ready(story, l)
     import certifi
     ca = os.environ.get("SSL_CERT_FILE") or os.environ.get("REQUESTS_CA_BUNDLE")
     if ca and os.path.exists(ca): certifi.where = lambda: ca      # honour a corporate/proxy CA bundle
