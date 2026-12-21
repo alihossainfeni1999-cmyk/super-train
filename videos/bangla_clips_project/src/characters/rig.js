@@ -125,12 +125,12 @@ function actor(key, o) {
   const wk = o.walk, legH = L - T;
   let hipY = -legH;
   if (o.sit === 'chair') hipY = -legH * .84;
-  if (o.sit === 'floor') hipY = -legH * .30;
+  if (o.sit === 'floor') hipY = -36;
   if (o.kneel) hipY = -legH * .46;
   let bob = 0;
   // --- lower body, absolute coords with feet at 0
   if (c.sari) {
-    if (o.sit === 'floor') legs.push(`<path d="M${-w2 - 8} ${hipY - 26} L${w2 + 8} ${hipY - 26} Q${w2 + 78} -20 ${w2 + 66} 0 L${-w2 - 66} 0 Q${-w2 - 78} -20 ${-w2 - 8} ${hipY - 26}Z" fill="${fill}" stroke="${INK}" stroke-width="3.2"/><path d="M${-w2 - 66} -9 L${w2 + 66} -9" stroke="${c.border}" stroke-width="7"/><path d="M-34 ${hipY + 4} Q-10 -26 -52 -16 M36 ${hipY + 4} Q14 -26 52 -16" stroke="${c.topSh}" stroke-width="4" fill="none"/>`);
+    if (o.sit === 'floor') ;
     else if (o.sit === 'chair') legs.push(`<ellipse cx="-20" cy="-3" rx="19" ry="7" fill="#6d4a2f" stroke="${INK}" stroke-width="2"/><ellipse cx="22" cy="-3" rx="19" ry="7" fill="#6d4a2f" stroke="${INK}" stroke-width="2"/><path d="M${-w2 - 4} ${hipY - 14} L${w2 + 4} ${hipY - 14} Q${w2 + 22} ${hipY + 6} ${w2 + 17} ${hipY + 34} L${w2 + 10} -9 L${-w2 - 10} -9 L${-w2 - 17} ${hipY + 34} Q${-w2 - 22} ${hipY + 6} ${-w2 - 4} ${hipY - 14}Z" fill="${fill}" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/><path d="M${-w2 - 11} -18 L${w2 + 11} -18" stroke="${c.border}" stroke-width="8"/><path d="M${-w2 - 14} ${hipY + 34} Q0 ${hipY + 52} ${w2 + 14} ${hipY + 34} M-14 ${hipY + 48} L-18 -24 M20 ${hipY + 48} L22 -24" stroke="${c.topSh}" stroke-width="3.6" fill="none"/>`);
     else {
       const a = wk != null ? Math.sin(wk) : 0; bob = wk != null ? -Math.abs(Math.cos(wk)) * 4 : 0;
@@ -140,7 +140,7 @@ function actor(key, o) {
   } else {
     const lc = c.kid ? SKIN : c.lower, W = 9, shoe = (x, y, r = 0) => `<g transform="translate(${x} ${y}) rotate(${r})"><ellipse cx="3" cy="-5" rx="17" ry="7" fill="${c.kid ? SKIN : '#14100d'}" stroke="${INK}" stroke-width="2"/></g>`;
     if (o.sit === 'chair') for (const s of [-1, 1]) legs.push(limb(`M${s * 17} ${hipY - 4} L${s * 30} ${hipY + 16} L${s * 27} -13`, W, lc) + shoe(s * 27 - 3, 0));
-    else if (o.sit === 'floor') legs.push(limb(`M22 ${hipY - 6} L74 -12 L-10 -11`, W, lc) + limb(`M-22 ${hipY - 6} L-74 -12 L14 -9`, W, lc));
+    else if (o.sit === 'floor') ;
     else if (o.kneel) legs.push(limb(`M-15 ${hipY - 6} L-30 -11 L-66 -10`, W, lc) + limb(`M15 ${hipY - 6} L30 -11 L64 -10`, W, lc));
     else {
       const ph = wk ?? 0, amp = wk != null ? 26 * (o.stride ?? 1) : 0, d = o.back ? 0 : 1; bob = wk != null ? -Math.abs(Math.cos(ph)) * 5 : 0;
@@ -193,9 +193,13 @@ function actor(key, o) {
   if (!fc.fixGaze) fc.look = [(fc.look?.[0] || 0) + wob(t * .7, sd + 3) * .12, (fc.look?.[1] || 0) + wob(t * .6, sd + 5) * .08];
   const hd = g(`translate(0 ${sh - 2 - talkBob + br * .4}) rotate(${tilt}) scale(.96)`, head(c.head, fc));
   const hold = o.hold ? g(`translate(0 ${sh})`, o.hold) : '';
+  // cross-legged on the ground: wide flat lap, shins crossed in front, feet showing underneath
+  const K = w2 + 62, foot = o.vest ? '#14100d' : SKIN, shin = o.vest ? '#5b6178' : SKIN, cloth = c.sari ? c.top : c.lower;
+  const lap = o.sit !== 'floor' ? '' : g(`translate(0 ${-hipY})`, `<path d="M${-K} -8 Q${-K + 6} -30 ${-w2 - 6} -40 Q0 -50 ${w2 + 6} -40 Q${K - 6} -30 ${K} -8 Q${K - 4} -2 ${K - 16} -3 Q0 4 ${-K + 16} -3 Q${-K + 4} -2 ${-K} -8Z" fill="${cloth}" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>`
+    + `<ellipse cx="30" cy="1" rx="19" ry="8" fill="${foot}" stroke="${INK}" stroke-width="2.6"/>` + limb(`M${-K + 20} -13 L16 -3`, 11, shin) + limb(`M${K - 20} -13 L-16 -3`, 11, shin) + `<ellipse cx="-30" cy="1" rx="19" ry="8" fill="${foot}" stroke="${INK}" stroke-width="2.6"/>`);
   const up = o.back
     ? hold + AL.arm + AR.arm + tor.join('') + neck + hd
-    : tor.join('') + neck + collar + hd + (o.holdFront ? '' : AL.arm + AR.arm + hold + AL.front + AR.front) + (o.holdFront ? hold + AL.arm + AR.arm : '');
+    : tor.join('') + lap + neck + collar + hd + (o.holdFront ? '' : AL.arm + AR.arm + hold + AL.front + AR.front) + (o.holdFront ? hold + AL.arm + AR.arm : '');
   const s = (o.s ?? 1) * c.scale, shd = o.noShadow ? '' : `<ellipse cx="0" cy="2" rx="${o.sit === 'floor' || o.kneel ? 120 : 66}" ry="12" fill="#1a0f08" opacity=".26"/>`;
   const upper = g(`translate(0 ${hipY + bob}) rotate(${o.lean || 0})`, up);
   return g(`translate(${o.x} ${o.y}) scale(${(o.flip ? -1 : 1) * s} ${s})`, defs + shd + legs.join('') + upper, o.opacity != null ? `opacity="${o.opacity}"` : '');
