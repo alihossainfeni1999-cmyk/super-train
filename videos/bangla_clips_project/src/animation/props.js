@@ -2,7 +2,7 @@
 const FRAME = (who, t = 0, glow = 0) => { // framed photograph, origin = bottom centre, 200 x 250
   const inner = who === 'mother'
     ? `<rect x="-78" y="-222" width="156" height="196" fill="#cfd9c4"/>` + g('translate(0 -62) scale(.74)', head('mother', { t: 0, smile: .95, lid: .15 })) + `<path d="M-60 -26 Q-56 -62 -16 -66 H16 Q56 -62 60 -26Z" fill="#f6f3ea" stroke="${INK}" stroke-width="2.6"/><path d="M-26 -64 Q0 -44 34 -26" stroke="#2f5fae" stroke-width="5" fill="none"/>`
-    : `<rect x="-78" y="-222" width="156" height="196" fill="#e7cf9d"/>` + g('translate(0 -66) scale(.74)', head('child', { t: 0, smile: 1, lid: .1 })) + `<path d="M-50 -26 Q-48 -62 -14 -66 H14 Q48 -62 50 -26Z" fill="#3f6db3" stroke="${INK}" stroke-width="2.6"/>`;
+    : `<rect x="-78" y="-222" width="156" height="196" fill="#e7cf9d"/>` + g('translate(0 -66) scale(.74)', head('child', { t: 0, smile: 1, lid: .1 })) + `<path d="M-50 -26 Q-48 -62 -14 -66 H14 Q48 -62 50 -26Z" fill="#e8b53a" stroke="${INK}" stroke-width="2.6"/><path d="M-47 -42 H47" stroke="#c4463a" stroke-width="8"/><path d="M-13 -65 Q0 -50 13 -65" fill="none" stroke="#c4463a" stroke-width="5"/>`;
   const id = uid('fr');
   return `<path d="M-60 -6 L-96 18 H-70 L-40 0Z" fill="#4d2d17"/><clipPath id="${id}"><rect x="-78" y="-222" width="156" height="196"/></clipPath><rect x="-100" y="-246" width="200" height="246" rx="5" fill="#7a4623" stroke="${INK}" stroke-width="4"/><rect x="-91" y="-237" width="182" height="228" fill="none" stroke="#c08a4a" stroke-width="4"/><g clip-path="url(#${id})">${inner}<path d="M-78 -222 L-10 -222 L-78 -110Z M20 -222 h22 L-78 -40 v-34Z" fill="#fff" opacity="${.13 + glow}"/></g><rect x="-78" y="-222" width="156" height="196" fill="none" stroke="${INK}" stroke-width="3"/>`;
 };

@@ -58,12 +58,12 @@ function yard(k) {
 }
 const fgLeaves = k => { const p = PAL[k], q = { ...p, tree: k === 'gold' ? '#3f6a33' : '#0a1613', grass: k === 'gold' ? '#57803c' : '#0e1d18', treeD: k === 'gold' ? '#2f5227' : '#08110f' }; return `<g filter="url(#bl)">${banana(-60, 1230, 2.6, q)}${banana(2010, 1260, 2.8, q)}</g><defs><filter id="bl" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter></defs>`; };
 function road() { // village road running into fields
-  const p = PAL.gold; let o = `<defs><linearGradient id="gr" x2="0" y2="1"><stop offset="0" stop-color="#a7b863"/><stop offset="1" stop-color="#6f9247"/></linearGradient><linearGradient id="rd" x2="0" y2="1"><stop offset="0" stop-color="#f1d59d"/><stop offset="1" stop-color="#c99a60"/></linearGradient></defs><rect x="-320" y="752" width="2560" height="508" fill="url(#gr)"/>`;
+  const p = PAL.gold; let o = `<defs><linearGradient id="gr" x2="0" y2="1"><stop offset="0" stop-color="#a7b863"/><stop offset="1" stop-color="#a7b863"/></linearGradient><linearGradient id="rd" x2="0" y2="1"><stop offset="0" stop-color="#f1d59d"/><stop offset="1" stop-color="#f1d59d"/></linearGradient></defs><rect x="-320" y="752" width="2560" height="508" fill="url(#gr)"/>`;
   for (let i = 0; i < 9; i++) o += `<path d="M-320 ${772 + i * i * 6} H2240" stroke="#87a24d" stroke-width="${2 + i}" opacity=".55"/>`;
   o += `<path d="M985 752 Q960 800 1010 860 Q1080 960 560 1260 H1560 Q1330 960 1100 860 Q1020 800 1025 752Z" fill="url(#rd)" stroke="#a97c4a" stroke-width="4"/>`;
   o += `<rect x="1330" y="752" width="910" height="60" fill="${p.water}" opacity=".8"/><path d="M1400 772h180M1650 790h260" stroke="#fff" stroke-width="3" opacity=".6"/>`;
-  o += palm(820, 800, 300, p, .75, -26) + palm(660, 860, 420, p, 1.05, 40) + palm(1230, 800, 310, p, .8, 36) + palm(1480, 880, 470, p, 1.2, -44) + mango(210, 930, 1.5, p) + banana(1760, 960, 1.6, p);
-  return o + tufts(800, 1240, 80, '#5b7f38', 9);
+  o += palmF(820, 800, 300, p, .75, -26) + palmF(660, 860, 420, p, 1.05, 40) + palmF(1230, 800, 310, p, .8, 36) + palmF(1480, 880, 470, p, 1.2, -44) + treeF(210, 930, 1.5, p);
+  return o;
 }
 function room() { // mother's bedroom, neutral warm light; graded live. Window opening is transparent.
   let o = `<defs><linearGradient id="fl" x2="0" y2="1"><stop offset="0" stop-color="#9c7448"/><stop offset="1" stop-color="#c39a66"/></linearGradient><linearGradient id="wd" x2="0" y2="1"><stop offset="0" stop-color="#9a6236"/><stop offset="1" stop-color="#744521"/></linearGradient></defs>`;

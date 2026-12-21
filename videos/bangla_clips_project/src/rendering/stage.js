@@ -37,7 +37,7 @@
   const meas = document.createElement('canvas').getContext('2d');
   function bubble(cue, r, t) {
     const at = r.bubble && r.bubble[cue.who]; if (!at) return false;
-    const m = layerMatrix(r.cam || { x: 960, y: 540, z: 1 }, 1), px = at[0] * m.z + m.tx, py = at[1] * m.z + m.ty, fs = 48;
+    const m = layerMatrix(r.cam || { x: 960, y: 540, z: 1 }, r.bd || 1), px = at[0] * m.z + m.tx, py = at[1] * m.z + m.ty, fs = 48;
     meas.font = `700 ${fs}px HL,HS`; const words = cue.t.split(' '), full = meas.measureText(cue.t).width, max = full > 760 ? full / Math.ceil(full / 760) + 90 : 1e9, L = [''];
     for (const w of words) { const n = (L[L.length - 1] + ' ' + w).trim(); if (meas.measureText(n).width > max) L.push(w); else L[L.length - 1] = n; }
     const W = Math.max(...L.map(l => meas.measureText(l).width)) + 72, H = L.length * 62 + 36, x = cl(px, W / 2 + 40, 1880 - W / 2), y = Math.max(H + 50, py - 30), tx = cl(px, x - W / 2 + 50, x + W / 2 - 50);
@@ -52,7 +52,7 @@
     if (!sh) throw new Error('no shot at ' + t);
     const r = draw(sh, t);
     const cue = window.SUBS && window.CUES.find(c => t >= c.s && t < c.e);
-    if (cue && !bubble(cue, r, t)) vec(`<text class="sub" x="960" y="1004">${esc(cue.t)}</text>`);
+    if (cue && !bubble(cue, r, t)) vec((r.subBox ? (meas.font = '700 50px HL,HS', `<rect x="${930 - meas.measureText(cue.t).width / 2}" y="946" width="${meas.measureText(cue.t).width + 60}" height="82" rx="14" fill="#2c1c12" opacity=".9"/>`) : '') + `<text class="sub" x="960" y="1004">${esc(cue.t)}</text>`);
     for (const k in pool) if (!used.has(k)) pool[k].style.display = 'none';
     for (let i = nsvg; i < svgs.length; i++) svgs[i].style.display = 'none';
   };

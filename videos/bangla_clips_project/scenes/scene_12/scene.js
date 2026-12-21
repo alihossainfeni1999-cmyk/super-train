@@ -1,0 +1,5 @@
+// Scene 12 — Message (285-300 s): night turns to morning behind the photograph
+shot(285, 300, t => { const d = ep(t, 287, 295), r = altar(t, 285, 297, 1.0, 1.16, { grade: [['#4a4a70', .6 * (1 - d)], ['#ffd9a0', .35 * d]] }); r.layers.splice(1, 0, [.3, { img: 'win_gold', o: Math.max(.002, d) }]);
+  const m = bump(t, 294.3, 297.3, .5), l = ep(t, 297.3, 298);
+  r.top = op(m, `<rect width="1920" height="1080" fill="#120a05" opacity=".45"/><rect x="250" y="430" width="1420" height="200" rx="18" fill="#2c1c12" stroke="#f3e7cf" stroke-width="5"/><text x="960" y="556" style="font:700 72px HL,HS;fill:#f3c04b">মা-বাবা বেঁচে থাকতে তাঁদের সময় দিন।</text>`)
+    + op(l, `<rect width="1920" height="1080" fill="#160d07"/>` + g(`translate(960 540) scale(${lerp(.92, 1, l)})`, `<circle cy="-90" r="92" fill="#cf3b30" stroke="#f3e7cf" stroke-width="7"/><path d="M-30 -138 L56 -90 L-30 -42Z" fill="#fbf4ea"/><text class="logo" y="90" font-size="92" fill="#f3e7cf">Bangla Clips</text><text class="logo" y="156" font-size="42" fill="#f3c04b">গল্প ভালো লাগলে সঙ্গে থাকুন</text>`)); return r; }, { fin: .6 });

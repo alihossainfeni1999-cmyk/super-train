@@ -4,3 +4,14 @@ const hen = (t, x, y, s = 1) => { const p = Math.max(0, Math.sin(t * 2.1)) * 22;
 const dayYard = (t, c, who, o = {}) => ({ cam: c, layers: [...setYard('gold', t), [.85, yardDoor(0, 'gold')], [1, glow(1060, 1000, 900, '#fff0b8', .5) + who + hen(t, o.hen ?? 1660, 1010)]], grade: [['#e8c79a', .22]], vig: .8, bubble: o.bubble });
 shot(30, 34.4, t => { const r = dayYard(t, cam(t, 1080, 600, lerp(1, 1.1, ep(t, 30, 34.4))), actor('mother', { t, x: 880, y: 960, s: .98, face: { smile: .8, yaw: .5, look: [.5, 0] } }) + actor('rashed', { t, x: 1240, y: 960, s: .98, face: { smile: .7, yaw: -.5, look: [-.5, 0] } }));
   r.top = op(bump(t, 30.7, 34.2, .4), `<rect x="680" y="70" width="560" height="132" rx="16" fill="#2c1c12" stroke="#f3e7cf" stroke-width="5"/><text x="960" y="162" style="font:700 76px HL,HS;fill:#f3c04b">ছয় বছর আগে</text>`); return r; }, { fin: .8, colIn: '#ffe9bd' });
+const holdBag = () => g('translate(0 58) scale(.34)', BAG(0));
+// packing
+shot(34.4, 40, t => inRoom(t, 'gold', cam(t, lerp(900, 940, ep(t, 34.4, 40)), 640, lerp(1.16, 1.26, ep(t, 34.4, 40))),
+  P(t, 'mother', 730, 1010, 1.25, { armR: [46, 70 + 8 * Math.sin(t * 3)], face: { smile: .35, yaw: .6, look: [.6, 0], brow: -.35 } }) + g('translate(1330 800) scale(.95)', BAG(1))
+  + P(t, 'rashed', 1080, 1010, 1.25, { armR: [92, 62 + 14 * Math.sin(t * 2.6)], armL: [-30, 88], face: { smile: .4, yaw: kf(t, [[34.4, .7], [36, -.6], [39, -.5]]), look: [kf(t, [[34.4, .6], [36, -.6]]), .1] } }), { bubble: { mother: tip('mother', 730, 1010, 1.25) } }));
+shot(40, 45.4, t => cu(t, 40, 45.4, 'rashed', 'room_b', { win: 'gold', armR: [lerp(40, 74, bump(t, 41, 44.6, .5)), 74], face: { smile: .9, browUp: .5, yaw: -.35, look: [-.4, 0] }, grade: [['#ffe6bf', .25]] }));
+shot(45.4, 53.2, t => cu(t, 45.4, 53.2, 'mother', 'room_b', { win: 'gold', armL: [-14, 74], armR: [16, 76], face: { smile: .35, brow: -.6, yaw: .35, look: [.45, -.05], wet: .8, lid: .12 }, grade: [['#ffe6bf', .3]] }));
+shot(53.2, 57.9, t => inRoom(t, 'gold', cam(t, 900, 700, lerp(1.5, 1.62, ep(t, 53.2, 57.9))),
+  P(t, 'mother', 770, 1010, 1.25, { armR: [66, 88], face: { smile: .6, yaw: .6, look: [.6, 0], wet: .5 } }) + P(t, 'rashed', 1010, 1010, 1.25, { armL: [-76, 92], face: { smile: .75, yaw: -.6, look: [-.6, .1] }, tilt: 3 * bump(t, 55.4, 57, .3) }), { bubble: { rashed: tip('rashed', 1010, 1010, 1.25) } }));
+// her photo goes into his bag, unseen
+shot(57.9, 60, t => { const k = ep(t, 58.1, 59.5); return { cam: cam(t, 960, 540, lerp(1, 1.08, ep(t, 57.9, 60))), layers: [[.3, img('win_gold')], [.3, img('room_b')], [1, g('translate(960 1010) scale(3.1)', BAG(1).split('<path d="M-136')[0]) + g(`translate(960 ${lerp(270, 700, k)}) rotate(${lerp(-6, 3, k)}) scale(2)`, PHOTO('mother')) + BALL(1085, lerp(330, 700, k), 48) + g('translate(960 1010) scale(3.1)', '<path d="M-136' + BAG(1).split('<path d="M-136').slice(1).join('<path d="M-136'))]], grade: [['#ffe0b0', .3]], vig: .8 }; });

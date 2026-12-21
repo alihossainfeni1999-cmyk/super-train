@@ -6,7 +6,8 @@ const SKIN = '#EAC9A3', SKIN_SH = '#d6ac83';
 
 const CAST = { // LOCKED identities: scenes may change pose and expression only
   rashed:  { L: 238, head: 'rashed', top: '#27437c', topSh: '#1b3160', lower: '#22242e', tw: 72, scale: 1 },
-  child:   { L: 176, head: 'child', top: '#3f6db3', topSh: '#2f5590', lower: '#3d4a63', tw: 64, scale: .78 },
+  child:   { L: 176, head: 'child', top: '#e8b53a', topSh: '#c4463a', lower: '#3f6fa8', tw: 62, scale: .78, kid: true }, // childhood only: striped half-sleeve T-shirt, shorts, bare feet
+  young:   { L: 220, head: 'young', top: '#c9566b', topSh: '#a33f55', border: '#e8c25a', sari: true, tw: 76, scale: .95 }, // mother in the childhood memory only
   mother:  { L: 214, head: 'mother', top: '#f6f3ea', topSh: '#dcd6c8', border: '#2f5fae', sari: true, tw: 78, scale: .95 },
   rahima:  { L: 220, head: 'rahima', top: '#4b8a57', topSh: '#386c43', border: '#d9b64a', sari: true, tw: 80, scale: .97 },
 };
@@ -47,6 +48,7 @@ const HEADS = {
   rashed: { w: 170, h: 178, stubble: true, brow: 6.4, browC: INK },
   child: { w: 168, h: 168, brow: 5, browC: INK },
   mother: { round: 90, veil: '#f6f3ea', veilSh: '#dcd6c8', border: '#2f5fae', hair: '#a9a6a3', point: true, lashes: true, old: 1, brow: 3.4, browC: '#8f8a85', glasses: true },
+  young: { round: 88, veil: '#c9566b', veilSh: '#a33f55', border: '#e8c25a', hair: '#1c1512', lashes: true, brow: 3.6, browC: '#2a1d16' },
   rahima: { round: 88, veil: '#4b8a57', veilSh: '#386c43', border: '#d9b64a', hair: '#4a4744', lashes: true, old: .45, brow: 4, browC: '#4a4744', nosepin: true },
 };
 const waveHair = (top, W, back) => { // wavy black hair, scalloped silhouette
@@ -136,7 +138,7 @@ function actor(key, o) {
       legs.push(`<path d="M${-w2 + 2} ${hipY - 12 + bob} L${w2 - 2} ${hipY - 12 + bob} L${w2 + 9 + a * 5} -10 Q0 -4 ${-w2 - 9 + a * 5} -10Z" fill="${fill}" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/><path d="M${-w2 - 8 + a * 5} -21 Q0 -15 ${w2 + 8 + a * 5} -21" stroke="${c.border}" stroke-width="8" fill="none"/>` + (o.back ? '' : `<path d="M-6 ${hipY} Q${-10 + a * 8} ${hipY / 2} ${-8 + a * 10} -26 M10 ${hipY} Q${8 + a * 8} ${hipY / 2} ${12 + a * 10} -26" stroke="${c.topSh}" stroke-width="3.6" fill="none"/>`));
     }
   } else {
-    const lc = c.lower, W = 9, shoe = (x, y, r = 0) => `<g transform="translate(${x} ${y}) rotate(${r})"><ellipse cx="3" cy="-5" rx="17" ry="7" fill="#14100d" stroke="${INK}" stroke-width="2"/></g>`;
+    const lc = c.kid ? SKIN : c.lower, W = 9, shoe = (x, y, r = 0) => `<g transform="translate(${x} ${y}) rotate(${r})"><ellipse cx="3" cy="-5" rx="17" ry="7" fill="${c.kid ? SKIN : '#14100d'}" stroke="${INK}" stroke-width="2"/></g>`;
     if (o.sit === 'chair') for (const s of [-1, 1]) legs.push(limb(`M${s * 17} ${hipY - 4} L${s * 30} ${hipY + 16} L${s * 27} -13`, W, lc) + shoe(s * 27 - 3, 0));
     else if (o.sit === 'floor') legs.push(limb(`M22 ${hipY - 6} L74 -12 L-10 -11`, W, lc) + limb(`M-22 ${hipY - 6} L-74 -12 L14 -9`, W, lc));
     else if (o.kneel) legs.push(limb(`M-15 ${hipY - 6} L-30 -11 L-66 -10`, W, lc) + limb(`M15 ${hipY - 6} L30 -11 L64 -10`, W, lc));
@@ -158,11 +160,11 @@ function actor(key, o) {
     else tor.push(`<path d="M${w2 - 26} ${sh + 4} L${w2 - 6} 6 M${-w2 + 26} ${sh + 4} L${-w2 + 34} 6" stroke="${c.border}" stroke-width="6"/>`);
   } else {
     tor.push(`<path d="M${-w2 + 2} 8 L${-w2} ${sh + 20} Q${-w2} ${sh} ${-w2 + 20} ${sh} L${w2 - 20} ${sh} Q${w2} ${sh} ${w2} ${sh + 20} L${w2 - 2} 8Z" fill="${fill}" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>`);
-    if (!o.back) tor.push(`<path d="M0 ${sh + 16} L0 6" stroke="${c.topSh}" stroke-width="3"/>` + [30, 60, 92, 122].filter(v => v < T).map(v => `<circle cx="0" cy="${sh + v}" r="2.8" fill="#dfe6f3"/>`).join('') + `<path d="M12 ${sh + 44} h18 v20 l-9 5 l-9 -5z" fill="none" stroke="${c.topSh}" stroke-width="2.6"/><path d="M${-w2 + 12} -14 q10 -10 18 -6 M${w2 - 12} -30 q-10 -8 -16 -2" stroke="${c.topSh}" stroke-width="3" fill="none"/>`);
+    if (c.kid) tor.push([.34, .56, .78].map(k => `<path d="M${-w2 + 2} ${sh * (1 - k)} H${w2 - 2}" stroke="${c.topSh}" stroke-width="8"/>`).join('')); else if (!o.back) tor.push(`<path d="M0 ${sh + 16} L0 6" stroke="${c.topSh}" stroke-width="3"/>` + [30, 60, 92, 122].filter(v => v < T).map(v => `<circle cx="0" cy="${sh + v}" r="2.8" fill="#dfe6f3"/>`).join('') + `<path d="M12 ${sh + 44} h18 v20 l-9 5 l-9 -5z" fill="none" stroke="${c.topSh}" stroke-width="2.6"/><path d="M${-w2 + 12} -14 q10 -10 18 -6 M${w2 - 12} -30 q-10 -8 -16 -2" stroke="${c.topSh}" stroke-width="3" fill="none"/>`);
     if (o.vest) tor.push(`<path d="M${-w2 + 1} 4 L${-w2 + 1} ${sh + 18} L${-w2 + 20} ${sh + 1} L-10 ${sh + 60} L-10 5Z M${w2 - 1} 4 L${w2 - 1} ${sh + 18} L${w2 - 20} ${sh + 1} L10 ${sh + 60} L10 5Z" fill="#ef7d2d" stroke="${INK}" stroke-width="2.8" stroke-linejoin="round"/><path d="M${-w2 + 2} ${-34} H-11 M11 ${-34} H${w2 - 2}" stroke="#f7f3c2" stroke-width="9"/>`);
   }
   const neck = `<path d="M-15 ${sh - 14} L-16 ${sh + 5} Q0 ${sh + 16} 16 ${sh + 5} L15 ${sh - 14}Z" fill="${SKIN_SH}" stroke="${INK}" stroke-width="2.6"/>`;
-  const collar = c.sari || o.back ? '' : `<path d="M-19 ${sh - 3} L0 ${sh + 17} L-15 ${sh + 27} L-29 ${sh + 5}Z M19 ${sh - 3} L0 ${sh + 17} L15 ${sh + 27} L29 ${sh + 5}Z" fill="${c.top}" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/>`;
+  const collar = c.kid ? (o.back ? '' : `<path d="M-17 ${sh + 1} Q0 ${sh + 22} 17 ${sh + 1}" fill="${SKIN}" stroke="${c.topSh}" stroke-width="6"/>`) : c.sari || o.back ? '' : `<path d="M-19 ${sh - 3} L0 ${sh + 17} L-15 ${sh + 27} L-29 ${sh + 5}Z M19 ${sh - 3} L0 ${sh + 17} L15 ${sh + 27} L29 ${sh + 5}Z" fill="${c.top}" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/>`;
   // --- arms: one slim sleeve per side, always outside the clothes, ending in a round hand
   const seg = L * .27, AW = 13;
   const arm = (s, tgt, grip) => {
@@ -179,7 +181,7 @@ function actor(key, o) {
       ex = lerp(nx, I2[0], k); ey = lerp(ny, I2[1], k);
     }
     const held = o['hand' + (s < 0 ? 'L' : 'R')], ball = BALL(hx, hy);
-    const slv = limb(`M${ax.toFixed(1)} ${ay.toFixed(1)} L${ex.toFixed(1)} ${ey.toFixed(1)} L${lerp(ex, hx, .86).toFixed(1)} ${lerp(ey, hy, .86).toFixed(1)}`, AW, c.top);
+    const slv = c.kid ? limb(`M${ex.toFixed(1)} ${ey.toFixed(1)} L${lerp(ex, hx, .9).toFixed(1)} ${lerp(ey, hy, .9).toFixed(1)}`, 7, SKIN) + limb(`M${ax.toFixed(1)} ${ay.toFixed(1)} L${lerp(ax, ex, .8).toFixed(1)} ${lerp(ay, ey, .8).toFixed(1)}`, 15, c.top) : limb(`M${ax.toFixed(1)} ${ay.toFixed(1)} L${ex.toFixed(1)} ${ey.toFixed(1)} L${lerp(ex, hx, .86).toFixed(1)} ${lerp(ey, hy, .86).toFixed(1)}`, AW, c.top);
     return { arm: slv + (held ? g(`translate(${hx} ${hy})`, held) : '') + ball, front: grip === 'under' || grip === 'pinch' ? ball : '' };
   };
   const gripOf = s => o['grip' + (s < 0 ? 'L' : 'R')] || o.grip || (o.hold && (s < 0 ? o.armL : o.armR) ? 'under' : 'relax');
