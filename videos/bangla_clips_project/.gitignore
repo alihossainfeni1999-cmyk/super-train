@@ -1,0 +1,6 @@
+output/_segments/
+output/.stage_*
+output/range_*
+audio/stems/
+audio/master.wav
+__pycache__/
