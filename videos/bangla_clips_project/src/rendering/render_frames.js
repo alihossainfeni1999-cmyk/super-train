@@ -33,7 +33,7 @@ async function open(b) {
     await Promise.all(Array.from({ length: Math.min(W, segs.length) }, async () => {
       const p = await open(b), cdp = await p.context().newCDPSession(p); let i;
       while ((i = k++) < segs.length) {
-        const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', FPS, '-c:v', 'mjpeg', '-i', '-', '-vf', 'scale=in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-threads', '2', '-r', FPS, '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-video_track_timescale', '24000', path.join(out, names[i])], { stdio: ['pipe', 'inherit', 'inherit'] });
+        const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', FPS, '-c:v', 'mjpeg', '-i', '-', '-vf', 'scale=in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p', '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-threads', '2', '-r', FPS, '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-video_track_timescale', '24000', path.join(out, names[i])], { stdio: ['pipe', 'inherit', 'inherit'] });
         const end = new Promise((ok, no) => ff.on('close', c => c ? no(new Error('ffmpeg ' + c)) : ok()));
         for (let f = segs[i][0]; f < segs[i][1]; f++) {
           await p.evaluate(t => window.frame(t), f / FPS);

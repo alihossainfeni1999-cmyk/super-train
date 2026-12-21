@@ -13,7 +13,7 @@ const font = f => `url(data:font/woff2;base64,${fs.readFileSync(path.join(R, 'as
     s += A('rashed', 130) + A('rashed', 330, { walk: 1.1, face: { yaw: .8 } }) + A('rashed', 510, { back: true }) + A('rashed', 690, { sit: 'chair', armL: [-20, 128], armR: [20, 128] });
     s += A('mother', 900) + A('mother', 1080, { sit: 'chair', armL: [-20, 120], armR: [22, 120], face: { yaw: -.6 } }) + A('mother', 1230, { back: true });
     s += A('rahima', 1380) + A('rahima', 1525, { walk: 1, armR: [60, 80], face: { yaw: -.7, open: .5 } }) + A('young', 1690) + A('child', 1830);
-    [['rashed', 420], ['mother', 1080], ['rahima', 1452], ['young', 1680], ['child', 1838]].forEach(([k, x]) => s += `<text x="${x}" y="664" font-size="34">${N[k][0]}</text><text x="${x}" y="696" font-size="22" opacity=".65">${N[k][1]}</text>`);
+    [['rashed', 420], ['mother', 1080], ['rahima', 1452], ['young', 1672], ['child', 1828]].forEach(([k, x]) => s += `<text x="${x}" y="664" font-size="${x > 1600 ? 25 : 34}">${N[k][0]}</text><text x="${x}" y="696" font-size="${x > 1600 ? 19 : 22}" opacity=".65">${N[k][1]}</text>`);
     ['rashed', 'mother', 'rahima'].forEach((k, r) => EX.forEach((e, i) => { const x = 160 + r * 640 + (i % 4) * 150 - 40, y = 850 + (i > 3 ? 1 : 0) * 175; s += g(`translate(${x + (i > 3 ? 70 : 0)} ${y}) scale(.66)`, head(CAST[k].head, { t: T, smile: .5, ...e[1] })) + `<text x="${x + (i > 3 ? 70 : 0)}" y="${y + 28}" font-size="20">${e[0]}</text>`; }));
     const wrap = (w, h, b, st = '') => `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${b}</svg>`;
     const out = { sheet: wrap(1920, 1080, s) };
