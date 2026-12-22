@@ -1,9 +1,9 @@
 {"loudness_lufs": -14, "true_peak_db": -1.2, "music_gain_db": -1.5, "min_voice_margin_db": 13, "duck_music_db": -9, "duck_effects_db": -7,
  "voice_fx": {"s04_m1": "phone", "s07_k1": "dry", "s10_*": "letter"},
  "effects": [
-  {"fx":"train","at":0,"dur":11,"db":-15,"fade":[1.0,3]},
-  {"fx":"rain","at":1.5,"dur":12,"db":-21,"fade":[2.5,0.4]},
-  {"fx":"steps_wet","at":3,"dur":5.4,"db":-23},
+  {"fx":"train","at":0,"dur":11,"db":-15,"fade":[0.3,3]},
+  {"fx":"rain","at":0,"dur":13.5,"db":-21,"fade":[0.2,0.4]},
+  {"fx":"steps_wet","at":0.3,"dur":8.1,"db":-23},
   {"fx":"door","at":8.4,"dur":1.7,"db":-19},
   {"fx":"cloth","at":9.6,"dur":0.8,"db":-24},
   {"fx":"rain_inside","at":13.3,"dur":16.4,"db":-27,"fade":[0.3,1.5]},

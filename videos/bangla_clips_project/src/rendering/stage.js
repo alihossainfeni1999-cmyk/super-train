@@ -52,7 +52,7 @@
     if (!sh) throw new Error('no shot at ' + t);
     const r = draw(sh, t);
     const cue = window.SUBS && window.CUES.find(c => t >= c.s && t < c.e);
-    if (cue && !bubble(cue, r, t)) vec((r.subBox ? (meas.font = '700 50px HL,HS', `<rect x="${930 - meas.measureText(cue.t).width / 2}" y="946" width="${meas.measureText(cue.t).width + 60}" height="82" rx="14" fill="#2c1c12" opacity=".9"/>`) : '') + `<text class="sub" x="960" y="1004">${esc(cue.t)}</text>`);
+    if (cue && !bubble(cue, r, t)) vec((r.subBox ? `<defs><linearGradient id="sbx" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1109" stop-opacity="0"/><stop offset=".3" stop-color="#1c1109"/></linearGradient></defs><rect y="868" width="1920" height="212" fill="url(#sbx)"/>` : '') + `<text class="sub" x="960" y="1004">${esc(cue.t)}</text>`);
     for (const k in pool) if (!used.has(k)) pool[k].style.display = 'none';
     for (let i = nsvg; i < svgs.length; i++) svgs[i].style.display = 'none';
   };

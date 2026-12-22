@@ -13,8 +13,8 @@ const doorway = (t, a, o) => { // seen from inside the dark house: the door open
   return { cam: cam(t, 960, lerp(o.y0 ?? 540, o.y1 ?? 500, ep(t, a, a + 5)), lerp(o.z0 ?? 1, o.z1 ?? 1.24, ep(t, a, a + (o.push ?? 5.2)))),
     layers: [[.5, img('yard_night_b')], [.8, rain(t, 80, .45)], [1, glow(960, 90, 700, '#ffbe6a', .5)], [1, actor('rashed', { t, x: 960, y: 1180, s: 2.02, light: 1, noShadow: 1, ...o.pose(t) })], [1, L + leaf(-1) + leaf(1)]], grade: [['#8fa6d8', .16]], vig: .75, bubble: { rashed: o.tip || [960, 322] } };
 };
-// 1. black, distant train, long walk home
-shot(0, 8.4, t => nightWalk(t, 1, 8.8, 210, 830, 1.04, 1.24, { train: true }), { fin: 4.2 });
+// 1. distant train, long walk home; readable from the very first second
+shot(0, 8.4, t => nightWalk(t, 0, 8.8, 300, 860, 1.1, 1.28, { train: true }));
 // 2. the door opens: "মা! দেখো..."
 shot(8.4, 13.4, t => doorway(t, 8.5, { z0: 1.0, z1: 1.22, pose: t => { const u = ep(t, 9.5, 10.4); return {
   lean: kf(t, [[9.4, 0], [10, 2.5], [12.4, 1]]), tilt: kf(t, [[9.4, 0], [10.3, -4], [11.6, 3], [12.8, 0]]), armL: lerp([-44, 128], [-52, 92], u), armR: lerp([44, 128], [52, 92], u),
