@@ -102,7 +102,8 @@ function head(o) {
   p.push(`<path d="M2 ${eyeY + 14} Q-8 ${eyeY + 38} 2 ${eyeY + 40} Q8 ${eyeY + 40} 10 ${eyeY + 36}" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/>`);
   if (o.moustache) p.push(`<path d="M-26 ${eyeY + 56} Q0 ${eyeY + 40} 26 ${eyeY + 56} Q0 ${eyeY + 50} -26 ${eyeY + 56}Z" fill="${o.moustache}" stroke="${INK}" stroke-width="2"/>`);
   if (o.bigMoustache) p.push(`<path d="M0 ${eyeY + 44} Q-26 ${eyeY + 36} -44 ${eyeY + 50} Q-54 ${eyeY + 56} -58 ${eyeY + 44} Q-58 ${eyeY + 64} -38 ${eyeY + 62} Q-14 ${eyeY + 62} 0 ${eyeY + 52} Q14 ${eyeY + 62} 38 ${eyeY + 62} Q58 ${eyeY + 64} 58 ${eyeY + 44} Q54 ${eyeY + 56} 44 ${eyeY + 50} Q26 ${eyeY + 36} 0 ${eyeY + 44}Z" fill="${o.bigMoustache}" stroke="${INK}" stroke-width="2.5"/>`);
-  p.push(mouth(o.mouth, eyeY + (o.bigMoustache ? 72 : 62)));
+  p.push(mouth(o.mouth, eyeY + (o.bigMoustache ? 72 : o.moustache && /tongue|grin|shoutBlue/.test(o.mouth || '') ? 74 : 62)));
+  if (o.handMouth) p.push(`<path d="M46 14 L20 ${eyeY + 74}" stroke="${INK}" stroke-width="30" stroke-linecap="round"/><path d="M46 14 L20 ${eyeY + 74}" stroke="${skin}" stroke-width="23" stroke-linecap="round"/><path d="M34 ${eyeY + 50} Q40 ${eyeY + 84} 16 ${eyeY + 88} L-34 ${eyeY + 82} q-9 -5 0 -10 q-13 -4 -2 -11 q-10 -6 2 -11 q-6 -9 6 -9 L18 ${eyeY + 42} Q30 ${eyeY + 42} 34 ${eyeY + 50}Z" fill="${skin}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><path d="M-34 ${eyeY + 72} H4 M-36 ${eyeY + 61} H4 M-34 ${eyeY + 50} H4" stroke="${INK}" stroke-width="2.2"/>`);
   if (o.blush) p.push(`<ellipse cx="-50" cy="${eyeY + 32}" rx="12" ry="7" fill="#e89a8a" opacity=".6"/><ellipse cx="50" cy="${eyeY + 32}" rx="12" ry="7" fill="#e89a8a" opacity=".6"/>`);
   return p.join('');
 }

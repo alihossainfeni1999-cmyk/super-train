@@ -30,8 +30,8 @@ const draw = (p, t) => p.evaluate(t => { document.getElementById('v').innerHTML 
     const fps = +rest[0], workers = +rest[1];
     const p0 = await open(browser);
     const dur = await p0.evaluate(() => window.DUR);
-    const n = Math.ceil(dur * fps);
-    let next = 0, done = 0;
+    const n = Math.min(Math.ceil(dur * fps), +(rest[3] ?? 1e9)); // optional: start frame, end frame
+    let next = +(rest[2] ?? 0), done = 0;
     const job = async (p) => {
       while (true) {
         const i = next++; if (i >= n) return;
