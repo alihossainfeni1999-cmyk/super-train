@@ -502,7 +502,7 @@ add(62, t => {
   return s;
 });
 // 64-66 channel name + subscribe
-add(64, t => {
+if (!window.FB) add(64, t => {
   const nm = S(65) - .05, sb = S(66), tap = S(66) + .42, done = t > tap, out = ease(pr(t, E(66) + .6, E(66) + 2));
   let s = flat(done ? '#e8a93a' : '#4a86c9', 540, 1150, t);
   [['abba', 170, 1.15], ['chacha', 905, 1.15], [D, 350, 1.2], ['amma', 730, 1.2]].forEach(([k, x, z], i) => { const a = back(pr(t, S(64) + .5 + i * .22, S(64) + .85 + i * .22)); s += P(k, x, lerp(2500, G - 30, a) - (done ? Math.abs(Math.sin(t * 9 + i)) * 40 : 0), z, t, { body: { stick: false, armR: done ? 'up' : 'down', armL: done ? 'up' : 'down' }, head: { mouth: 'grinBlue', ...(k === 'chacha' ? { moustache: BLU } : {}) } }); });
@@ -518,6 +518,28 @@ add(64, t => {
   }
   s += `<rect width="${W}" height="${H}" fill="#000" opacity="${out}"/>`;
   const f = ease(pr(t, E(66) + 1.6, E(66) + 2.1)); if (f > 0) s += `<g opacity="${f}"><rect x="${W / 2 - 140}" y="${H / 2 - 60}" width="280" height="120" rx="60" fill="#fff"/><text x="${W / 2}" y="${H / 2 + 22}" style="font-size:64px;font-weight:800">শেষ</text></g>`;
+  return s;
+});
+// Facebook ending, 64-69: like, comment, follow
+else add(64, t => {
+  const lk = S(65) + .2, cm = S(66) + .2, nm = S(68) - .05, sb = S(69), tap = S(69) + .42, done = t > tap, out = ease(pr(t, E(69) + .6, E(69) + 2));
+  let s = flat(done ? '#e8a93a' : '#4a86c9', 540, 1150, t);
+  [['abba', 170, 1.15], ['chacha', 905, 1.15], [D, 350, 1.2], ['amma', 730, 1.2]].forEach(([k, x, z], i) => { const a = back(pr(t, S(64) + .3 + i * .22, S(64) + .65 + i * .22)); s += P(k, x, lerp(2500, G - 30, a) - (done ? Math.abs(Math.sin(t * 9 + i)) * 40 : 0), z, t, { body: { stick: false, armR: done ? 'up' : 'down', armL: done ? 'up' : 'down' }, head: { mouth: 'grinBlue', ...(k === 'chacha' ? { moustache: BLU } : {}) } }); });
+  s += P(A, 540, G + 90 - (done ? Math.abs(Math.sin(t * 9 + 2)) * 46 : 0), 1.55, t, { body: { armR: done ? 'up' : 'point', armL: done ? 'up' : 'down' }, head: { mouth: 'grinWhite' }, tm: 'talk', rm: 'grinWhite', talk: [[S(64), E(69)]] });
+  s += kin(t, S(64) + .05, 'গল্পটা ভালো লাগছে?', W / 2, 350, { size: 92, until: nm });
+  if (t > nm) s += `<g transform="translate(540 350) scale(${back(pr(t, nm, nm + .3))})"><rect x="-420" y="-125" width="840" height="230" rx="56" fill="#fff" stroke="${INK}" stroke-width="8"/>${ras(-310, -10, 2)}<text x="75" y="4" style="font-size:98px;font-weight:800;fill:#1d5fd1">Bangla Clips</text><text x="75" y="72" style="font-size:46px;font-weight:700;fill:#555">বাংলা ক্লিপস</text></g>`;
+  const ic = (x, a, col, art, txt) => { if (t < a - .25) return ''; const p = t > a, k = back(pr(t, a - .25, a)) * (p && t < a + .15 ? .85 : 1); return `<g transform="translate(${x} 620) scale(${k})"><circle r="92" fill="${p ? col : '#fff'}" stroke="${INK}" stroke-width="7"/>${art(p ? '#fff' : '#8a93a3')}<text y="146" style="font-size:52px;font-weight:800;fill:#fff;stroke:${INK};stroke-width:10;paint-order:stroke">${txt}</text></g>` + burst(x, 620, 150, pr(t, a, a + .45), '#fff'); };
+  s += ic(340, lk, '#1877f2', c => `<path d="M-50 -6 h24 v54 h-24z M-18 -6 L4 -54 q22 0 16 28 l-4 18 h30 q14 2 10 18 l-10 30 q-4 10 -16 10 h-48z" fill="${c}" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`, 'লাইক');
+  s += ic(740, cm, '#2fa84f', c => `<path d="M-52 -40 h104 q10 0 10 10 v52 q0 10 -10 10 h-58 l-26 26 v-26 h-20 q-10 0 -10 -10 v-52 q0 -10 10 -10z" fill="${c}" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/><circle cx="-26" cy="-4" r="7" fill="${INK}"/><circle cy="-4" r="7" fill="${INK}"/><circle cx="26" cy="-4" r="7" fill="${INK}"/>`, 'কমেন্ট');
+  if (t > sb - .1) s += `<g transform="translate(540 900) scale(${back(pr(t, sb - .1, sb + .2)) * (done && t < tap + .16 ? .9 : 1)})"><rect x="-300" y="-80" width="600" height="160" rx="34" fill="${done ? '#4b5563' : '#1877f2'}" stroke="#fff" stroke-width="9"/><text y="28" style="font-size:80px;font-weight:800;fill:#fff">${done ? 'ফলো করছি ✓' : '+ ফলো'}</text></g>` + burst(540, 900, 380, pr(t, tap, tap + .5), '#fff');
+  // one hand taps like, comment, follow in turn
+  const to = (a, b, t0, t1) => { const k = ease(pr(t, t0, t1)); return [lerp(a[0], b[0], k), lerp(a[1], b[1], k)]; };
+  const p0 = [1150, 1000], p1 = [360, 650], p2 = [760, 650], p3 = [680, 925];
+  const [hx, hy] = t < lk + .15 ? to(p0, p1, lk - .5, lk) : t < sb - .1 ? to(p1, p2, cm - .5, cm) : to(p2, p3, sb - .05, tap);
+  const gone = Math.max(pr(t, tap + .2, tap + .6), t < sb - .1 ? pr(t, cm + .5, cm + .8) : 0);
+  s += `<g opacity="${1 - gone}" transform="translate(${hx} ${hy}) scale(1.5)"><path d="M0 0 q14 -12 24 4 l14 40 q30 -6 52 12 q16 20 8 62 l-52 10 q-40 -22 -56 -56 q4 -16 22 -4z" fill="#EAC9A3" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/></g>`;
+  s += `<rect width="${W}" height="${H}" fill="#000" opacity="${out}"/>`;
+  const f = ease(pr(t, E(69) + 1.6, E(69) + 2.1)); if (f > 0) s += `<g opacity="${f}"><rect x="${W / 2 - 140}" y="${H / 2 - 60}" width="280" height="120" rx="60" fill="#fff"/><text x="${W / 2}" y="${H / 2 + 22}" style="font-size:64px;font-weight:800">শেষ</text></g>`;
   return s;
 });
 

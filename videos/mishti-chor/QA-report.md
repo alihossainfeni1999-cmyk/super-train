@@ -2,6 +2,8 @@
 
 Stills were reviewed for every cue on contact sheets, plus one frame every 2 s from the finished MP4 (`qa/final/every2s.jpg`).
 
+Two cuts share cues 1-63. The table below is the YouTube cut; the Facebook ending follows it.
+
 | # | Time | Line | Visual event | Still checked |
 |---|---|---|---|---|
 | 1 | 0.2-2.1 | আমাগো বাড়িতে চোর ঢুকছে। | Shadow thief creeps in, almirah opens | yes |
@@ -71,8 +73,21 @@ Stills were reviewed for every cue on contact sheets, plus one frame every 2 s f
 | 65 | 125.1-126.3 | বাংলা ক্লিপস চ্যানেলটা | Channel name card drops in | yes |
 | 66 | 126.3-127.6 | এখনই সাবস্ক্রাইব করেন। | Red button tapped, turns subscribed, bell rings, family jumps, fade, end card | yes |
 
+### Facebook ending
+
+| Time | Line | Visual event | Still checked |
+|---|---|---|---|
+| 122.3-123.5 | গল্পটা ভালো লাগলে | Heading pops, family gathers | yes |
+| 123.6-124.3 | লাইক দেন, | Hand taps like, turns blue | yes |
+| 124.4-125.4 | কমেন্ট করেন, | Hand taps comment, turns green | yes |
+| 125.5-127.5 | আর এমন মজার গল্প আরও দেখতে | Family smiling, heading holds | yes |
+| 127.6-128.7 | বাংলা ক্লিপস পেজটা | Page name card drops in | yes |
+| 128.8-129.9 | এখনই ফলো করেন। | Follow tapped, bell, family jumps, fade, end card | yes |
+
 - Voice: all 328 script words match the transcript, in order.
-- Small "Bangla Clips" name tag top left. No subtitles, music or audible sound effects.
+- Small "Bangla Clips" name tag top left. No subtitles or music.
+- Sound effects: 58 placements (YouTube) and 60 (Facebook), timed from the same cue times as the drawings (`tools/mix.py`). Levels were measured, not judged by ear.
 - Known limit: all motion is puppet style (sliding, not leg walking).
 
-**1080x1920, 30 fps, 130.8 s, -16.3 LUFS, peak -1.4 dBFS, voice only.**
+**YouTube: 1080x1920, 30 fps, 130.8 s, -16.2 LUFS, peak -1.4 dBFS, voice + sound effects, no music.**
+**Facebook: 1080x1920, 30 fps, 133.1 s, -16.2 LUFS, peak -1.4 dBFS, voice + sound effects, no music.**

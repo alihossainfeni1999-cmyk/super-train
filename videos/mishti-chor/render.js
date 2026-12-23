@@ -5,9 +5,10 @@ const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
 
-const T = JSON.parse(fs.readFileSync(path.join(__dirname, 'timings.json')));
+const FB = process.env.VARIANT === 'facebook'; // default: YouTube ending
+const T = JSON.parse(fs.readFileSync(path.join(__dirname, FB ? 'timings-facebook.json' : 'timings.json')));
 const page0 = `<html><head><style>body{margin:0;background:#000}</style></head><body><div id="v"></div>
-<script>window.T=${JSON.stringify(T)};</script>
+<script>window.FB=${FB};window.T=${JSON.stringify(T)};</script>
 <script>${fs.readFileSync(path.join(__dirname, 'puppets.js'), 'utf8')}</script>
 <script>${fs.readFileSync(path.join(__dirname, 'engine.js'), 'utf8')}</script></body></html>`;
 
