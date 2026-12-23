@@ -493,20 +493,39 @@ add(60, t => {
 }, { dip: 1 });
 // 62-63 CTA + end
 add(62, t => {
-  const ks = ['abba', 'amma', 'chacha', 'tuni', D, 'dula'], pick = Math.floor(t * 5) % 6, out = ease(pr(t, E(63) + .2, E(63) + 2));
+  const ks = ['abba', 'amma', 'chacha', 'tuni', D, 'dula'], pick = Math.floor(t * 5) % 6;
   let s = flat('#c9864a', 540, 1000, t, '#ffe9bd');
   ks.forEach((k, i) => { const x = 210 + (i % 3) * 330, y = 900 + Math.floor(i / 3) * 370, h = i === pick && t < E(63) + .2; s += `<rect x="${x - 145}" y="${y - 300}" width="290" height="330" rx="30" fill="${h ? '#fff3c4' : '#f8f1e2'}" stroke="${h ? '#d1352b' : INK}" stroke-width="${h ? 12 : 5}"/>` + BigHead(k, x, y - 8, 1.18, t, { head: { mouth: 'grinBlue', ...(k === 'chacha' ? { moustache: BLU } : {}) } }); });
   s += kin(t, S(62), 'আপনার বাড়ির', W / 2, 330, { size: 78 }) + kin(t, S(62) + .4, 'মিষ্টি চোরটা কে?', W / 2, 460, { size: 112, fill: '#ffd36b' });
   s += kin(t, S(63), 'কমেন্টে নাম লিখেন', W / 2, 1420, { size: 90, fill: '#fff', stroke: '#c94a3a', sw: 14 });
-  s += P(A, lerp(-150, 1250, pr(t, S(63), E(63) + 2)), G + 235 - Math.abs(Math.sin(t * 10)) * 14, .85, t, { body: { armR: 'hold', prop: (sh, hip) => ras(0, hip - 20, 1) }, head: { mouth: 'grinWhite' } });
-  s += `<rect width="${W}" height="${H}" fill="#000" opacity="${out}"/>`;
-  const f = ease(pr(t, E(63) + 1.6, E(63) + 2.1)); if (f > 0) s += `<g opacity="${f}"><rect x="${W / 2 - 140}" y="${H / 2 - 60}" width="280" height="120" rx="60" fill="#fff"/><text x="${W / 2}" y="${H / 2 + 22}" style="font-size:64px;font-weight:800">শেষ</text></g>`;
+  s += P(A, lerp(-150, 1250, pr(t, S(62) + .4, E(63))), G + 235 - Math.abs(Math.sin(t * 10)) * 14, .85, t, { body: { armR: 'hold', prop: (sh, hip) => ras(0, hip - 20, 1) }, head: { mouth: 'grinWhite' } });
   return s;
 });
+// 64-66 channel name + subscribe
+add(64, t => {
+  const nm = S(65) - .05, sb = S(66), tap = S(66) + .42, done = t > tap, out = ease(pr(t, E(66) + .6, E(66) + 2));
+  let s = flat(done ? '#e8a93a' : '#4a86c9', 540, 1150, t);
+  [['abba', 170, 1.15], ['chacha', 905, 1.15], [D, 350, 1.2], ['amma', 730, 1.2]].forEach(([k, x, z], i) => { const a = back(pr(t, S(64) + .5 + i * .22, S(64) + .85 + i * .22)); s += P(k, x, lerp(2500, G - 30, a) - (done ? Math.abs(Math.sin(t * 9 + i)) * 40 : 0), z, t, { body: { stick: false, armR: done ? 'up' : 'down', armL: done ? 'up' : 'down' }, head: { mouth: 'grinBlue', ...(k === 'chacha' ? { moustache: BLU } : {}) } }); });
+  s += P(A, 540, G + 90 - (done ? Math.abs(Math.sin(t * 9 + 2)) * 46 : 0), 1.55, t, { body: { armR: done ? 'up' : 'point', armL: done ? 'up' : 'down' }, head: { mouth: 'grinWhite' }, tm: 'talk', rm: 'grinWhite', talk: [[S(64), E(66)]] });
+  s += kin(t, S(64) + .1, 'আরও মজার গল্প চান?', W / 2, 330, { size: 92, until: nm });
+  if (t > nm) { const k = back(pr(t, nm, nm + .3)); s += `<g transform="translate(540 400) scale(${k})"><rect x="-420" y="-130" width="840" height="260" rx="56" fill="#fff" stroke="${INK}" stroke-width="8"/>${ras(-310, -8, 2)}<text x="75" y="8" style="font-size:98px;font-weight:800;fill:#c9302c">Bangla Clips</text><text x="75" y="80" style="font-size:44px;font-weight:700;fill:#555">@banglaclips-bc</text></g>`; }
+  if (t > sb - .1) {
+    const k = back(pr(t, sb - .1, sb + .2)) * (t > tap && t < tap + .16 ? .9 : 1), ring = done ? Math.sin(t * 26) * 18 * (1 - pr(t, tap, tap + 1.4)) : 0;
+    s += `<g transform="translate(540 690) scale(${k})"><rect x="-350" y="-85" width="700" height="170" rx="85" fill="${done ? '#4b5563' : '#e62117'}" stroke="#fff" stroke-width="9"/><text x="${done ? -40 : 0}" y="28" style="font-size:80px;font-weight:800;fill:#fff">${done ? 'সাবস্ক্রাইবড' : 'সাবস্ক্রাইব'}</text>${done ? `<g transform="translate(262 -44) rotate(${ring})"><path d="M-42 72 Q-32 56 -32 28 Q-32 -6 0 -6 Q32 -6 32 28 Q32 56 42 72Z" fill="#ffd93b" stroke="${INK}" stroke-width="5"/><circle cy="82" r="11" fill="#ffd93b" stroke="${INK}" stroke-width="5"/></g>` : ''}</g>`;
+    const h = ease(pr(t, sb, tap)), aw = ease(pr(t, tap + .2, tap + .6));
+    if (aw < 1) s += `<g opacity="${1 - aw}" transform="translate(${lerp(980, 690, h)} ${lerp(1050, 715, h)}) scale(1.5)"><path d="M0 0 q14 -12 24 4 l14 40 q30 -6 52 12 q16 20 8 62 l-52 10 q-40 -22 -56 -56 q4 -16 22 -4z" fill="#EAC9A3" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/></g>`;
+    s += burst(540, 690, 420, pr(t, tap, tap + .5), '#fff');
+  }
+  s += `<rect width="${W}" height="${H}" fill="#000" opacity="${out}"/>`;
+  const f = ease(pr(t, E(66) + 1.6, E(66) + 2.1)); if (f > 0) s += `<g opacity="${f}"><rect x="${W / 2 - 140}" y="${H / 2 - 60}" width="280" height="120" rx="60" fill="#fff"/><text x="${W / 2}" y="${H / 2 + 22}" style="font-size:64px;font-weight:800">শেষ</text></g>`;
+  return s;
+});
+
 // ---------- timeline ----------
 sc.forEach((s, i) => { s.start = i === 0 ? 0 : S(s.a) - .12; });
 sc.forEach((s, i) => { s.end = i < sc.length - 1 ? sc[i + 1].start : DUR; });
 
+const NAME = `<g opacity=".85"><rect x="36" y="52" width="300" height="64" rx="32" fill="#1b130d" opacity=".7"/><text x="186" y="97" style="font-size:38px;font-weight:700;fill:#fff">Bangla Clips</text></g>`;
 window.DUR = DUR;
 window.frame = function (t) {
   const i = sc.findIndex(s => t >= s.start && t < s.end);
@@ -516,7 +535,7 @@ window.frame = function (t) {
   if (s.dip) dip = Math.max(dip, 1 - pr(t, s.start, s.start + .2));
   const nx = sc[sc.indexOf(s) + 1];
   if (nx && nx.dip) dip = Math.max(dip, pr(t, nx.start - .18, nx.start));
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><style>text{font-family:'Noto Sans Bengali',sans-serif;text-anchor:middle;fill:#1e140c}.bb{font-size:50px;font-weight:700}.lb{font-size:48px;font-weight:700}</style><rect width="${W}" height="${H}" fill="#000"/>${flt}${body}${vignette}${dip > 0 ? `<rect width="${W}" height="${H}" fill="#000" opacity="${dip}"/>` : ''}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><style>text{font-family:'Noto Sans Bengali',sans-serif;text-anchor:middle;fill:#1e140c}.bb{font-size:50px;font-weight:700}.lb{font-size:48px;font-weight:700}</style><rect width="${W}" height="${H}" fill="#000"/>${flt}${body}${vignette}${t < S(64) - .12 ? NAME : ''}${dip > 0 ? `<rect width="${W}" height="${H}" fill="#000" opacity="${dip}"/>` : ''}</svg>`;
 };
 window.sceneStarts = () => sc.map(s => [s.a, +s.start.toFixed(2)]);
 })();

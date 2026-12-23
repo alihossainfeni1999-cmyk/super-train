@@ -66,10 +66,13 @@ Stills were reviewed for every cue on contact sheets, plus one frame every 2 s f
 | 60 | 113.3-116.3 | কারণ রঙ মিশানোর আগে যে আটটা রসগোল্লা গায়েব হইছিল, | Shadow lights up: it was the narrator | yes |
 | 61 | 116.4-118.4 | ওই আটটার হিসাব আইজও কেউ চায় নাই। | Eight empty circles, narrator covers mouth, grins | yes |
 | 62 | 119.2-120.8 | আপনার বাড়ির মিষ্টি চোরটা কে, | Family portraits, highlight jumps | yes |
-| 63 | 120.8-122.0 | কমেন্টে তার নাম লিখেন। | Comment text, narrator walks off, fade, end card | yes |
+| 63 | 120.8-122.0 | কমেন্টে তার নাম লিখেন। | Comment text, narrator walks off | yes |
+| 64 | 122.2-125.0 | আর এমন মজার গল্প আরও দেখতে চাইলে, | Family pops up, narrator talks | yes |
+| 65 | 125.1-126.3 | বাংলা ক্লিপস চ্যানেলটা | Channel name card drops in | yes |
+| 66 | 126.3-127.6 | এখনই সাবস্ক্রাইব করেন। | Red button tapped, turns subscribed, bell rings, family jumps, fade, end card | yes |
 
-- Voice: all 315 script words match the transcript, in order.
-- No subtitles, watermark, music or audible sound effects.
+- Voice: all 328 script words match the transcript, in order.
+- Small "Bangla Clips" name tag top left. No subtitles, music or audible sound effects.
 - Known limit: all motion is puppet style (sliding, not leg walking).
 
 **1080x1920, 30 fps, 125.2 s, -16.3 LUFS, peak -1.4 dBFS, voice only.**
