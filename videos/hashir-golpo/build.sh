@@ -9,5 +9,5 @@ SEAM=$(python3 -c "import json;J=json.load(open('$D/timings-youtube.json'));prin
 for i in $(seq 0 $((SEAM-1))); do n=$(printf 'f_%06d.jpg' $i); ln $F/y/$n $F/f/$n; done
 VARIANT=facebook node render.js frames $F/f 30 $W $SEAM > /dev/null
 node render.js thumb $D/thumbnail.png
-for V in youtube facebook; do ffmpeg -v error -y -framerate 30 -i $F/${V:0:1}/f_%06d.jpg -i $D/audio-$V.wav -map 0:v -map 1:a -shortest -c:v libx264 -preset fast -crf 19 -pix_fmt yuv420p -r 30 -movflags +faststart -c:a aac -b:a 192k -ar 48000 out/$B-$V.mp4 & done; wait
+for V in youtube facebook; do ffmpeg -v error -y -framerate 30 -i $F/${V:0:1}/f_%06d.jpg -i $D/audio-$V.wav -map 0:v -map 1:a -shortest -c:v libx264 -preset fast -crf 19 -pix_fmt yuv420p -r 30 -movflags +faststart -c:a aac -b:a 192k -ar 48000 $F/$B-$V.mp4 & done; wait; mv $F/$B-*.mp4 out/
 rm -rf $F; ls -la out/$B-*
