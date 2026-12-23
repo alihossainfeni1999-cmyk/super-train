@@ -75,4 +75,4 @@ Stills were reviewed for every cue on contact sheets, plus one frame every 2 s f
 - Small "Bangla Clips" name tag top left. No subtitles, music or audible sound effects.
 - Known limit: all motion is puppet style (sliding, not leg walking).
 
-**1080x1920, 30 fps, 125.2 s, -16.3 LUFS, peak -1.4 dBFS, voice only.**
+**1080x1920, 30 fps, 130.8 s, -16.3 LUFS, peak -1.4 dBFS, voice only.**
